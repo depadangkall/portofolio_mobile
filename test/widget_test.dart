@@ -100,6 +100,8 @@ void main() {
 
     expect(find.text('Lihat Pengalaman'), findsOneWidget);
     expect(find.text('Tambah Pengalaman'), findsOneWidget);
+    expect(find.text('Lihat Skill'), findsOneWidget);
+    expect(find.text('Tambah Skill'), findsOneWidget);
     expect(find.text('Tambah Edukasi'), findsOneWidget);
     expect(find.text('Logout'), findsOneWidget);
   });
@@ -281,6 +283,7 @@ void main() {
   ) async {
     await tester.pumpWidget(MyApp(apiClient: backend.api));
 
+    await tester.ensureVisible(find.text('Tambah Edukasi'));
     await tester.tap(find.text('Tambah Edukasi'));
     await tester.pumpAndSettle();
     expect(find.text('Add Education Form'), findsOneWidget);
