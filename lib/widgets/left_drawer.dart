@@ -4,6 +4,8 @@ import 'package:myportofolio_mobile/screens/experience_form.dart';
 import 'package:myportofolio_mobile/screens/experience_list_screen.dart';
 import 'package:myportofolio_mobile/screens/login_screen.dart';
 import 'package:myportofolio_mobile/screens/menu.dart';
+import 'package:myportofolio_mobile/screens/skill_form.dart';
+import 'package:myportofolio_mobile/screens/skill_list_screen.dart';
 import 'package:myportofolio_mobile/services/auth_state.dart';
 import 'package:myportofolio_mobile/widgets/auth_guard.dart';
 import 'package:provider/provider.dart';
@@ -68,6 +70,20 @@ class LeftDrawer extends StatelessWidget {
               if (!await ensureLoggedIn(context)) return;
               if (!context.mounted) return;
               _replaceWith(context, const ExperienceFormPage());
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.psychology_outlined),
+            title: const Text('Skills'),
+            onTap: () => _replaceWith(context, const SkillListScreen()),
+          ),
+          ListTile(
+            leading: const Icon(Icons.add_task),
+            title: const Text('Add Skill'),
+            onTap: () async {
+              if (!await ensureLoggedIn(context)) return;
+              if (!context.mounted) return;
+              _replaceWith(context, const SkillFormPage());
             },
           ),
           ListTile(
