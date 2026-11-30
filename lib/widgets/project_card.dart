@@ -3,6 +3,8 @@ import 'package:myportofolio_mobile/models/item_homepage.dart';
 import 'package:myportofolio_mobile/screens/education_form.dart';
 import 'package:myportofolio_mobile/screens/experience_form.dart';
 import 'package:myportofolio_mobile/screens/experience_list_screen.dart';
+import 'package:myportofolio_mobile/screens/skill_form.dart';
+import 'package:myportofolio_mobile/screens/skill_list_screen.dart';
 import 'package:myportofolio_mobile/services/auth_state.dart';
 import 'package:myportofolio_mobile/widgets/auth_guard.dart';
 import 'package:provider/provider.dart';
@@ -13,6 +15,8 @@ import 'package:provider/provider.dart';
 /// - "Lihat Pengalaman" membuka [ExperienceListScreen] (publik),
 /// - "Tambah Pengalaman" meminta login lewat [ensureLoggedIn] lalu membuka
 ///   [ExperienceFormPage],
+/// - "Lihat Skill" membuka [SkillListScreen] (publik),
+/// - "Tambah Skill" meminta login lalu membuka [SkillFormPage],
 /// - "Tambah Edukasi" membuka [EducationFormPage],
 /// - "Logout" mencabut token lewat [AuthState.logout].
 class ItemCard extends StatelessWidget {
@@ -39,6 +43,18 @@ class ItemCard extends StatelessWidget {
         Navigator.push(
           context,
           MaterialPageRoute(builder: (context) => const ExperienceFormPage()),
+        );
+      case "Lihat Skill":
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => const SkillListScreen()),
+        );
+      case "Tambah Skill":
+        if (!await ensureLoggedIn(context)) return;
+        if (!context.mounted) return;
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => const SkillFormPage()),
         );
       case "Tambah Edukasi":
         Navigator.push(

@@ -102,12 +102,6 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
     });
   }
 
-  void _showSnackBar(String message) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
-  }
-
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
 
@@ -132,23 +126,10 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
       // Matikan spinner sebelum dialog tampil (dialog tidak menutup halaman).
       setState(() => _isSubmitting = false);
       await _showSuccessDialog(created);
-    } on ApiException catch (e) {
+    } catch (e) {
       if (!mounted) return;
       setState(() => _isSubmitting = false);
-      if (e.statusCode == 401) {
-        // Token kedaluwarsa/dicabut: buang token lalu minta login ulang.
-        await context.read<AuthState>().logout();
-        if (!mounted) return;
-        _showSnackBar('Sesi berakhir, silakan login kembali.');
-        await ensureLoggedIn(context);
-      } else if (e.statusCode == 403) {
-        _showSnackBar('Akun ini tidak punya izin menambah pengalaman.');
-      } else {
-        _showSnackBar('Gagal menyimpan (status ${e.statusCode}).');
-      }
-    } catch (_) {
-      if (!mounted) return;
-      _showSnackBar('Tidak dapat terhubung ke server.');
+      await handleApiError(context, e);
     } finally {
       if (mounted) setState(() => _isSubmitting = false);
     }
